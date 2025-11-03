@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-// Assurez-vous d'avoir ces fichiers :
 import Todoitem from "./Todoitem";
 import Footer from "./Footer.tsx";
 
@@ -11,27 +10,27 @@ type Todo = {
   priority: Priority;
 };
 
-// --- Composant principal ---
+
 function App() {
   const [input, setInput] = useState<string>("");
   const [priority, setPriority] = useState<Priority>("Moyenne");
 
-  // Utilisation de Set pour la gestion des sélections
+
   const [selectedTodos, setSelectedTodos] = useState<Set<number>>(new Set());
 
-  // Initialisation des tâches depuis le localStorage
+
   const savedTodos = localStorage.getItem("todos");
   const initialTodos = savedTodos ? JSON.parse(savedTodos) : [];
   const [todos, setTodos] = useState<Todo[]>(initialTodos);
 
   const [filter, setFilter] = useState<Priority | "Tous">("Tous");
 
-  // Sauvegarde dans le localStorage à chaque changement de 'todos'
+
   useEffect(() => {
     localStorage.setItem("todos", JSON.stringify(todos));
   }, [todos]);
 
-  // Fonction pour ajouter une tâche
+
   function addTodo() {
     if (input.trim() === "") {
       return;
@@ -48,13 +47,12 @@ function App() {
     setPriority("Moyenne");
   }
 
-  // Fonction pour supprimer une tâche
   function deleteTodo(id: number) {
     const newTodos = todos.filter((todo) => todo.id !== id);
     setTodos(newTodos);
   }
 
-  // Fonction pour basculer la sélection d'une tâche
+
   function toggleSelectTodo(id: number) {
     const newSelected = new Set(selectedTodos);
 
@@ -66,12 +64,12 @@ function App() {
     setSelectedTodos(newSelected);
   }
 
-  // --- Logique de filtrage des tâches ---
+
   const filteredTodos = todos.filter((todo) =>
     filter === "Tous" ? true : todo.priority === filter
   );
 
-  // Compteurs pour les boutons de filtre
+
   const urgentCount = todos.filter((t) => t.priority === "Urgente").length;
   const mediumCount = todos.filter((t) => t.priority === "Moyenne").length;
   const lowCount = todos.filter((t) => t.priority === "Basse").length;
@@ -109,14 +107,14 @@ function App() {
             <option value="Basse">Basse</option>
           </select>
 
-          <button onClick={addTodo} className=" btn btn-primary flex-shrink-0">
+          <button onClick={addTodo} className=" btn btn-primar">
             Ajouter
           </button>
         </div>
 
-        {/* Section de filtrage et d'affichage des tâches */}
+
         <div className="space-y-4">
-          {/* Boutons de filtre */}
+
           <div className="flex flex-wrap gap-2 justify-center">
             <button
               className={`btn btn-sm ${
@@ -155,17 +153,16 @@ function App() {
             </button>
           </div>
 
-          {/* Liste des tâches filtrées */}
           {filteredTodos.length > 0 ? (
             <ul className="divide-y divide-base-100/50 card bg-base-100 shadow-md">
               {filteredTodos.map((todo) => (
-                // L'élément li n'est plus nécessaire ici si TodoItem gère son propre style
+
                 <Todoitem
                   key={todo.id}
                   todo={todo}
                   isSelected={selectedTodos.has(todo.id)}
                   onDelete={() => deleteTodo(todo.id)}
-                  onToggleSelect={toggleSelectTodo} // Pas besoin de () =>, la fonction est passée directement
+                  onToggleSelect={toggleSelectTodo}
                 />
               ))}
             </ul>
@@ -176,7 +173,7 @@ function App() {
           )}
         </div>
       </div>
-      
+
       <Footer />
     </div>
   );
